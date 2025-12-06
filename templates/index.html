@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Asistencia</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        .container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: flex-start;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        #asistencia-box {
+            width: 350px;
+            height: 500px;
+            overflow-y: auto;
+            background: #fafafa;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        img {
+            border-radius: 10px;
+            border: 3px solid #ddd;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1 class="title">Sistema de Reconocimiento Facial y Asistencia</h1>
+
+    <div class="container">
+
+        <!-- Cámara -->
+        <div class="card">
+            <h2>Cámara en vivo</h2>
+            <img src="/video_feed" width="640">
+        </div>
+
+        <!-- Registro de asistencia -->
+        <div class="card">
+            <h2>Asistencia registrada</h2>
+            <div id="asistencia-box">
+                Cargando registro...
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function actualizarAsistencia() {
+            fetch('/asistencia')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("asistencia-box").innerHTML = data;
+                })
+                .catch(err => console.log("Error al actualizar asistencia:", err));
+        }
+
+        // refrescar cada 2 segundos
+        setInterval(actualizarAsistencia, 2000);
+
+        // cargar inmediatamente al abrir
+        actualizarAsistencia();
+    </script>
+
+</body>
+</html>
